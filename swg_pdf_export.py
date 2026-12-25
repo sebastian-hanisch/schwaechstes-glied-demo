@@ -27,13 +27,13 @@ def build_pdf(view: V.MainView, verdicts: list[tuple[str, str]]) -> bytes:
     pdf.set_font("Helvetica", "B", 15)
     pdf.cell(0, 9, _latin("Das schwächste Glied: warum die Kette langsam wird"), new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 10)
-    pdf.multi_cell(0, 5, _latin(f"{V.rule_label(s)}; Start {s.start}; n = {s.n} Partner; Praemie a = {V.de(s.a, 1)}, Einsatzpreis b = {V.de(s.b, 2)}, Grundniveau c = {V.de(s.c, 1)}; Vorabsprache s = {V.de(s.prior, 0)}; "
-                                f"{s.rounds} Runden, {view.runs_used} Laeufe, Zufalls-Seed {s.seed}."), new_x="LMARGIN", new_y="NEXT")
+    pdf.multi_cell(0, 5, _latin(f"{V.rule_label(s)}; Start {s.start}; n = {s.n} Partner; Prämie a = {V.de(s.a, 1)}, Einsatzpreis b = {V.de(s.b, 2)}, Grundniveau c = {V.de(s.c, 1)}; Vorabsprache s = {V.de(s.prior, 0)}; "
+                                f"{s.rounds} Runden, {view.runs_used} Läufe, Zufalls-Seed {s.seed}."), new_x="LMARGIN", new_y="NEXT")
     pdf.ln(2)
     pdf.set_font("Helvetica", "B", 11)
     pdf.cell(0, 7, "Kennzahlen", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 10)
-    pdf.multi_cell(0, 5, _latin(f"Minimum in Runde 1 (Mittel): {V.de(float(view.mean_min[0]), 2)}; in Runde {s.rounds}: {V.de(float(view.mean_min[-1]), 2)}; Laeufe mit Minimum {s.levels}: {V.pct(view.share_top, 1)}; "
+    pdf.multi_cell(0, 5, _latin(f"Minimum in Runde 1 (Mittel): {V.de(float(view.mean_min[0]), 2)}; in Runde {s.rounds}: {V.de(float(view.mean_min[-1]), 2)}; Läufe mit Minimum {s.levels}: {V.pct(view.share_top, 1)}; "
                                 f"Auszahlung je Partner: {V.de(view.pay_end, 3)}; Fehlertoleranz je Partner: {V.pct(view.tolerance, 1)}."), new_x="LMARGIN", new_y="NEXT")
     pdf.ln(2)
     pdf.set_font("Helvetica", "B", 11)
@@ -43,6 +43,6 @@ def build_pdf(view: V.MainView, verdicts: list[tuple[str, str]]) -> bytes:
         pdf.multi_cell(0, 5, _latin(text), new_x="LMARGIN", new_y="NEXT")
         pdf.ln(1)
     pdf.set_font("Helvetica", "I", 8)
-    pdf.multi_cell(0, 4, _latin("Lernregeln und Eigennutz sind Modellannahmen, keine Aussagen ueber Menschen oder echte Umschlagstellen. Alle Zahlen sind eigene Rechnung, "
-                                "durch Aufzaehlung, zweite Rechenwege und Simulation gestuetzt, nicht gegen Literatur geprueft."), new_x="LMARGIN", new_y="NEXT")
+    pdf.multi_cell(0, 4, _latin("Lernregeln und Eigennutz sind Modellannahmen, keine Aussagen über Menschen oder echte Umschlagstellen. Alle Zahlen sind eigene Rechnung, "
+                                "durch Aufzählung, zweite Rechenwege und Simulation gestützt, nicht gegen Literatur geprüft."), new_x="LMARGIN", new_y="NEXT")
     return bytes(pdf.output())

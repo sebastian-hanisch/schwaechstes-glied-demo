@@ -168,7 +168,7 @@ with st.expander("Das Spiel", expanded=True):
 2. **Sieben Gleichgewichte.** Steht jeder auf Stufe $k$, lohnt es nicht, höher zu gehen (kostet $b$, bringt nichts) und nicht, tiefer zu gehen (spart $b$ je Stufe, kostet aber $a$ je Stufe), solange $a > b$. Die Demo zählt die Gleichgewichte durch Aufzählung aller Profile (n bis 4) und findet genau diese sieben.
    Alle sieben sind **strikt**, und das Gleichgewicht mit allen auf Stufe 7 ist für alle das beste.
 3. **Fehlertoleranz je Partner.** Eine Stufe zu halten lohnt sich nur, solange jeder der anderen sie mit höchstens $\delta^* = 1 - (b/a)^{1/(n-1)}$ verfehlt. Je größer die Gruppe, desto kleiner $\delta^*$: dieselbe Fehlerrate, die in einem Zweierteam harmlos ist, ist in einer großen Kette zu viel.
-4. **Lernen statt Gleichgewichtswahl.** Die Partner kennen die Lage nicht, sie lernen: nach jeder Runde sehen sie nur das Minimum der anderen und bewerten alle sieben Stufen nach, was sie gebracht hätten. Wie, zeigt die Erklärtabelle.
+4. **Lernen statt Gleichgewichtswahl.** Die Partner kennen die Lage nicht, sie lernen: nach jeder Runde sehen sie nur das Minimum der anderen. Die Logit-Regeln und das fiktive Spiel bewerten damit alle sieben Stufen danach, was sie gebracht hätten; die beste Antwort mit Zittern spielt die Stufe dieses Minimums oder zittert. Näheres zeigt die Erklärtabelle.
         """
     )
 
@@ -489,7 +489,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Die Lernregeln sind Modellannahmen** (vier Regeln, sieben Stufen, a = 0,2, b = 0,1, c = 0,6) | Gemessen sind diese Regeln, nicht das Verhalten von Menschen oder echten Umschlagstellen. Andere Regeln, Stufenzahlen oder Auszahlungen können andere Zahlen geben; gemessen ist, dass das Minimum bei kooperativem Start unter den drei Regeln mit Rauschen in 13 bis 14 von 18 Zellen nach 400 Runden unter 4 liegt, nicht mehr. | `noregret-demo` |
+| **Die Lernregeln sind Modellannahmen** (vier Regeln, sieben Stufen, a = 0,2, b = 0,1, c = 0,6) | Gemessen sind diese Regeln, nicht das Verhalten von Menschen oder echten Umschlagstellen. Andere Regeln, Stufenzahlen oder Auszahlungen können andere Zahlen geben; gemessen ist, dass das Minimum bei kooperativem Start unter den drei Regeln mit Rauschen in 14 von 18 Zellen nach 400 Runden unter 4 liegt, nicht mehr. | `noregret-demo` |
 | **Das Ergebnis hängt an Start und Fassung** | Schon die Fassung (Summe gegen Mittel) ändert die Geschwindigkeit um Größenordnungen; ein Befund gilt für die gemessene Zelle, nicht für „das Lernen“. | – |
 | **Gleiche Partner** | Alle Partner lernen mit denselben Parametern; ungleiche Schärfe, Führungspersonen oder Gruppen mit Absprache als Strategie sind nicht gerechnet. | `koordinationsspiel-demo` |
 | **Die Vorabsprache ist ein Anfangszustand der Lerner, kein Reden** | Sie bildet nicht ab, dass Menschen einander Zusagen machen oder brechen; Cheap Talk als Strategie ist nicht gerechnet. | – |
@@ -541,9 +541,9 @@ $$P(x) \propto \exp(\lambda\, N_x) \qquad\text{bzw.}\qquad P(x) \propto \exp\!\l
 
 $$\lambda_{\text{wirksam}} = \lambda \cdot \frac{0{,}2}{a}$$
 
-**Erwartetes Minimum** unabhängiger Wahlen; bei Gleichverteilung ist Runde 1 reiner Zufall:
+**Erwartetes Minimum** ($\mathbb{E}$ ist der Erwartungswert, $E$ die Zahl der Stufen) unabhängiger Wahlen; bei Gleichverteilung ist Runde 1 reiner Zufall:
 
-$$E[\min] = \sum_{k=1}^{E} \prod_{i=1}^{n} P(x_i \ge k), \qquad E[\min] = \sum_{k=1}^{E} \left(\frac{E-k+1}{E}\right)^{n}$$
+$$\mathbb{E}[\min] = \sum_{k=1}^{E} \prod_{i=1}^{n} P(x_i \ge k), \qquad \mathbb{E}[\min] = \sum_{k=1}^{E} \left(\frac{E-k+1}{E}\right)^{n}$$
 
 **Ratsche.** Beste Antwort mit Zittern $\varepsilon$: nur das Profil „alle oben“ hat das oberste Minimum, die Wahrscheinlichkeit, dass alle wieder oben wählen, ist $q^n$. Die erste Runde mit Minimum unter $E$ liegt im Mittel bei
 
