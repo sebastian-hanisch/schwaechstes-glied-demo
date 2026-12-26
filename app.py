@@ -160,6 +160,17 @@ Weiter unten: sechs Tabs mit je einem **🔬 Experiment**, die Abschnitte **🚧
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/schwaechstes-glied-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Eine Kette aus mehreren Partnern läuft nur so schnell wie der langsamste von ihnen. Jeder wählt selbst, wie viel er leistet, und bezahlt dafür. Stünden alle oben, ginge es allen am besten. Doch wer oben bleibt, während ein anderer nachlässt, zahlt für den ungenutzten Teil umsonst. Darum genügt oft ein Einzelner, um die Kette nach unten zu ziehen, während für den Weg zurück alle mitziehen müssen. In dieser Demo lernen gedachte Partner aus Erfahrung, und man sieht, wie Gruppengröße, Aufwand, Ertrag, eine Vorabsprache oder langsames Wachsen das Ergebnis verändern. Die Partner sind Rechenregeln, keine Menschen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/schwaechstes-glied-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("Das Spiel", expanded=True):
     st.markdown(
         r"""
@@ -502,6 +513,25 @@ st.markdown(
 
 st.markdown("---")
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/schwaechstes-glied-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Partner mit den Stufen $1, \dots, 7$, der Ertrag $a$ je Stufe der Kette und der Aufwand $b$ je eigener Stufe. Gesucht sind die Gleichgewichte und das Verhalten des Kettenminimums, wenn die Partner nach einer Lernregel wählen.
+
+| Symbol | Bedeutung |
+|---|---|
+| $x_i$, $m_i$ | Stufe von Partner $i$ und Minimum der Stufen aller anderen |
+| $a$, $b$, $c$ | Ertrag je Kettenstufe, Aufwand je eigener Stufe, Grundbetrag |
+| $\delta^*$ | Fehlertoleranz: wie oft jeder andere die Stufe höchstens verfehlen darf |
+| $N_x$, $W$ | Zähler und Nenner der Erfahrungsbewertung für Stufe $x$ |
+| $\varphi$, $\lambda$, $\Lambda$ | Gewicht der Vorrunden, Schärfe der Summenfassung, Schärfe der Mittelfassung |
+| $\varepsilon$, $q$ | Zittern der besten Antwort und Wahrscheinlichkeit, oben zu bleiben |
+| $S(k)$, $u_x$ | Anteil mit Stufe mindestens $k$ und Auszahlung der Stufe $x$ im Replikator |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/schwaechstes-glied-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind $n$ Partner, Stufen $1, \dots, E$ ($E = 7$), Prämie $a$, Einsatzpreis $b$ und Grundniveau $c$; gesucht sind die Gleichgewichte und das Verhalten des Kettenminimums, wenn die Partner nach einer Lernregel wählen.
